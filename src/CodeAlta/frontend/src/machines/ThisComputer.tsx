@@ -8,6 +8,7 @@ import type { MessageKey } from "../localization";
 import { DeviceTable } from "./MachinePage";
 import { pairingWords } from "./machines";
 import type { DevicePermission } from "./machineManagement";
+import { formatLocale } from "../localization";
 
 /** The calls of the This computer section. */
 export type ThisComputerApi = Pick<typeof machines, "thisComputer" | "setVisible" | "setReachableThroughServers" | "setPairBothWays" | "createPairingLink" | "waitPairing"
@@ -137,7 +138,7 @@ export function PairThisComputerDialog({ epoch, api, name, onClose }: { epoch: s
     return () => abort.abort();
   }, [api, epoch, generation]);
   const words = pairingWords(link?.words);
-  const expires = link?.expiresAt ? new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(new Date(link.expiresAt)) : null;
+  const expires = link?.expiresAt ? new Intl.DateTimeFormat(formatLocale(locale), { timeStyle: "short" }).format(new Date(link.expiresAt)) : null;
   return <Dialog isOpen className="pair-machine-dialog pair-this-computer-dialog" title={t("Pair another computer")} canOutsideClickClose={false} onClose={onClose}>
     <DialogBody>
       {outcome.kind === "paired" ? <Callout intent="success" icon={<AppIcon name="check" size={16} />}>

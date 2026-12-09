@@ -117,7 +117,7 @@ declined: [ci-noise]
 
 A completed or dismissed task is deleted, and a completed plan is kept. **Settings > Work items** changes both, turns task proposals off, hides the cards, and chooses which way of starting comes first.
 
-A closed task can also be kept for a while: choose **Keep the file, then delete it**, and set **Days before deleting a closed task** (14 by default). The file then says when the task was closed (`closed: 2026-12-01`), and CodeAlta deletes it once those days are over. Its short id then stops being a chip in conversations. A project holds at most 300 task files, kept closed tasks included.
+A closed task can also be kept for a while: choose **Keep the file, then delete it**, and set **Days before deleting a closed task** (14 by default). The file then says when the task was closed (`closed: 2026-12-01`), and CodeAlta deletes it once those days are over. A closed task whose file does not say, such as one kept before you chose this, is given the day you chose it. Its short id then stops being a chip in conversations. A project holds at most 300 task files, kept closed tasks included.
 
 ## From an agent
 
